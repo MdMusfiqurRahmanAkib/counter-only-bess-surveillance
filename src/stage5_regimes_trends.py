@@ -5,8 +5,8 @@ Usage: python stage5_regimes_trends.py {cp|deg|shap|abl}
         (7-day mean throughput, 30-day energy-return ratio) of the unmasked active record, and a permutation test
         (5000 random date sets) of consensus days within +-14 days of the breaks
   deg   monthly indicators (months with >= 25 active days), Hamed-Rao Mann-Kendall test and Theil-Sen slope
-  shap  exact TreeSHAP of pooled LightGBM models trained before the forecast test period
-  abl   cumulative feature-family ablation of a pooled LightGBM model under the rolling origin
+  shap  exact TreeSHAP of pooled LightGBM models trained on active days before the forecast test period
+  abl   cumulative feature-family ablation of a pooled LightGBM model under the rolling origin (active window)
 """
 
 import warnings
@@ -25,6 +25,7 @@ from settings import OUT, SEED, FORECAST_START
 from common import families
 
 feat = pd.read_pickle(OUT / "feat.pkl")
+feat = feat[feat.Active == 1].copy()  # every analysis of this stage uses the active window only
 det = pd.read_pickle(OUT / "detections.pkl")
 FAM = families(feat)
 UNITS = sorted(feat.Unit.unique())
