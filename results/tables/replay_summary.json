@@ -1,0 +1,17 @@
+{
+ "provisional_days": 80,
+ "prov_runs": null,
+ "cons_on_prov": 0,
+ "maj_on_prov": 16,
+ "elev_on_prov": 4,
+ "dayres": 1133,
+ "cons_r": 70,
+ "cons_p": 70,
+ "cons_agree": 1.0,
+ "maj_agree": 1.0,
+ "band_agree": 1.0,
+ "tau": 0.9987937518847628,
+ "elev_r": 47,
+ "elev_p": 47,
+ "top8_overlap": 8
+}
